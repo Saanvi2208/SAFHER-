@@ -1,5 +1,0 @@
-# safHER is a Next.js/TypeScript application.
-# Node.js 20+ is required.
-# Install JavaScript dependencies with: npm install
-# Run locally with: npm run dev
-# Build for Vercel with: npm run build
