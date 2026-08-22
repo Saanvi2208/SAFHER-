@@ -1,0 +1,13 @@
+-- Optional Supabase schema starter for safHER.
+-- Enable RLS before exposing production data.
+create table if not exists profiles (id uuid primary key references auth.users(id) on delete cascade, display_name text, created_at timestamptz default now());
+create table if not exists safety_signals (id uuid primary key default gen_random_uuid(), anonymous_id text not null, category text not null, signal_type text not null, approx_lat double precision, approx_lng double precision, travel_time_bucket int, context text, is_verified boolean default false, created_at timestamptz default now());
+create table if not exists community_posts (id uuid primary key default gen_random_uuid(), anonymous_id text not null, body text not null, category text, approx_lat double precision, approx_lng double precision, created_at timestamptz default now());
+create table if not exists routes (id uuid primary key default gen_random_uuid(), origin_label text, destination_label text, route_key text, distance_km numeric, duration_min int, safety_confidence int, created_at timestamptz default now());
+create table if not exists journeys (id uuid primary key default gen_random_uuid(), profile_id uuid references profiles(id) on delete set null, route_id uuid references routes(id) on delete set null, started_at timestamptz default now(), ended_at timestamptz);
+create table if not exists forum_posts (id uuid primary key default gen_random_uuid(), anonymous_id text not null, title text not null, body text, category text, created_at timestamptz default now());
+create table if not exists forum_comments (id uuid primary key default gen_random_uuid(), post_id uuid references forum_posts(id) on delete cascade, anonymous_id text not null, body text not null, created_at timestamptz default now());
+create table if not exists trusted_contacts (id uuid primary key default gen_random_uuid(), profile_id uuid references profiles(id) on delete cascade, contact_label text, contact_value text, created_at timestamptz default now());
+create table if not exists companions (id uuid primary key default gen_random_uuid(), display_name text, verification_status text, rating numeric, approx_lat double precision, approx_lng double precision);
+create table if not exists safety_scores (id uuid primary key default gen_random_uuid(), route_id uuid references routes(id) on delete cascade, lighting int, foot_traffic int, recent_signals int, open_businesses int, time_factor int, security int, positive_signals int, infrastructure int, final_score int, created_at timestamptz default now());
+create table if not exists blog_posts (id uuid primary key default gen_random_uuid(), title text not null, category text, excerpt text, body text, created_at timestamptz default now());
