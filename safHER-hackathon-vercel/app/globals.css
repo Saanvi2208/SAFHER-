@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f8f4ef;
+  --paper: #fffdf9;
+  --espresso: #302624;
+  --rose: #b96d7a;
+  --dusty-rose: #d6a1a8;
+  --blush: #ead1d3;
+  --sage: #a9b7a5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--espresso);
+  font-family: Arial, Helvetica, sans-serif;
+}
+::selection { background: var(--blush); }
+.serif { font-family: Georgia, "Times New Roman", serif; }
+
+.map-grid {
+  background-color: #eae6df;
+  background-image:
+    linear-gradient(rgba(70,60,55,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70,60,55,.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.route-line {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: drawRoute 2s ease forwards;
+}
+@keyframes drawRoute { to { stroke-dashoffset: 0; } }
+
+.pin { animation: bouncePin 2s ease-in-out infinite; }
+@keyframes bouncePin {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
